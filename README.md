@@ -43,3 +43,18 @@ Semantic | 2.960 | 12.127 | 29.75 | 43 | 12/36
 Both | 2.919 | 11.494 | 29.75 | 43 | 12/24
 
 **Unsafe matches occurred** at the experimental 0.82 threshold across repeated password/username scenarios. Embedding overhead exceeded the mock latency. These are controlled labels with repeated templates, not production accuracy or real LLM timing. Semantic reuse is off by default. Validate on your own domain before enabling it.
+
+## Offline LLM experiment
+
+[Measured separately](benchmarks/llm.json) with the installed 1.0.0 wheel, 128 sequential requests, 16 ticket contexts, greedy generation up to eight new tokens, RTX 3060 Laptop FP16, CPU MiniLM, threshold 0.82, one warm-up. The provider callable records a synthetic intent label alongside actual generated text. The label is used only for evaluation. Different text alone does not imply an error.
+
+Mode | Seconds | Model calls | Wrong intent / semantic hits | Text changed vs uncached
+---|---:|---:|---:|---:
+Off | 63.46 | 128 | — | 0
+Exact | 42.44 | 96 | — | 0
+Semantic | 45.72 | 64 | 32/64 | 48
+Both | 40.49 | 64 | 32/48 | 48
+
+Use exact matching for this workload. A wrong cached username/password intent recurs on subsequent matching requests. These repeated templates test reuse, not model answer quality.
+
+To reproduce from main, install the semantic extra, CUDA PyTorch 2.9.1 and transformers 4.57.6. Run `python benchmarks/local_llm.py SMOL_DIR MINILM_DIR` with local [SmolLM2-135M-Instruct](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/tree/12fd25f77366fa6b3b4b768ec3050bf629380bac) files and the MiniLM directory described in the API guide. Weights are excluded from distribution.

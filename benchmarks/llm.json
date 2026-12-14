@@ -1,0 +1,46 @@
+[
+  {
+    "mode": "off",
+    "seconds": 63.46486059995368,
+    "calls": 128,
+    "avoided": 0,
+    "exact": 0,
+    "semantic": 0,
+    "false_intent": 0,
+    "different_text": 0,
+    "mean_lookup_ms": null
+  },
+  {
+    "mode": "exact",
+    "seconds": 42.44334869994782,
+    "calls": 96,
+    "avoided": 32,
+    "exact": 32,
+    "semantic": 0,
+    "false_intent": 0,
+    "different_text": 0,
+    "mean_lookup_ms": 0.06040389780537225
+  },
+  {
+    "mode": "semantic",
+    "seconds": 45.717957700020634,
+    "calls": 64,
+    "avoided": 64,
+    "exact": 0,
+    "semantic": 64,
+    "false_intent": 32,
+    "different_text": 48,
+    "mean_lookup_ms": 15.252881254127715
+  },
+  {
+    "mode": "both",
+    "seconds": 40.490565399988554,
+    "calls": 64,
+    "avoided": 64,
+    "exact": 16,
+    "semantic": 48,
+    "false_intent": 32,
+    "different_text": 48,
+    "mean_lookup_ms": 12.548677339509595
+  }
+]
