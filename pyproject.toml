@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "waybe-neuralcache"
+version = "1.0.0"
+description = "A lightweight, provider-independent caching SDK for efficient LLM inference, semantic response reuse, and concurrent request deduplication."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["httpx>=0.25"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "ruff", "build"]
+semantic = ["numpy>=1.24", "onnxruntime", "tokenizers"]
+search = ["numpy>=1.24"]
+[project.scripts]
+neuralcache = "waybe_neuralcache.cli:main"
+
+[project.urls]
+Repository = "https://github.com/waybe123/WaybeNeuralCache"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","I"]

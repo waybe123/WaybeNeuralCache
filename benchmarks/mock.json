@@ -1,0 +1,58 @@
+[
+  {
+    "mode": "off",
+    "seconds": 0.3971400000154972,
+    "calls": 128,
+    "avoided": 0,
+    "exact": 0,
+    "semantic": 0,
+    "miss": 0,
+    "merged": 0,
+    "hit_rate": null,
+    "false_hits": 0,
+    "false_rate": null,
+    "lookup_ms": null
+  },
+  {
+    "mode": "exact",
+    "seconds": 0.4008529999991879,
+    "calls": 109,
+    "avoided": 19,
+    "exact": 12,
+    "semantic": 0,
+    "miss": 109,
+    "merged": 7,
+    "hit_rate": 0.09917355371900827,
+    "false_hits": 0,
+    "false_rate": null,
+    "lookup_ms": 0.03285206034625611
+  },
+  {
+    "mode": "semantic",
+    "seconds": 2.9604345000116155,
+    "calls": 85,
+    "avoided": 43,
+    "exact": 0,
+    "semantic": 36,
+    "miss": 85,
+    "merged": 7,
+    "hit_rate": 0.2975206611570248,
+    "false_hits": 12,
+    "false_rate": 0.3333333333333333,
+    "lookup_ms": 12.127030585038145
+  },
+  {
+    "mode": "both",
+    "seconds": 2.9192598999943584,
+    "calls": 85,
+    "avoided": 43,
+    "exact": 12,
+    "semantic": 24,
+    "miss": 85,
+    "merged": 7,
+    "hit_rate": 0.2975206611570248,
+    "false_hits": 12,
+    "false_rate": 0.5,
+    "lookup_ms": 11.49370496195918
+  }
+]
